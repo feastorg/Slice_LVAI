@@ -550,7 +550,7 @@
 		(descr "Arduino Nano, http://www.mouser.com/pdfdocs/Gravitech_Arduino_Nano3_0.pdf")
 		(tags "Arduino Nano")
 		(property "Reference" "A1"
-			(at 7.62 -5.08 0)
+			(at 8.89 1.27 0)
 			(layer "F.SilkS")
 			(uuid "fc6b5a6f-242a-4914-b516-2f1cd26a4864")
 			(effects
