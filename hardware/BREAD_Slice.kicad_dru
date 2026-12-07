@@ -1,0 +1,6 @@
+(version 1)
+
+# Nano on 8.5 mm female headers sits above U7's socketed DIP; Cam accepted 2026-12-07, vertical gap to confirm on the first build.
+(rule "A1 over U7 socket"
+	(constraint courtyard_clearance (min -1.8mm))
+	(condition "(A.Reference == 'A1' && B.Reference == 'U7') || (A.Reference == 'U7' && B.Reference == 'A1')"))
