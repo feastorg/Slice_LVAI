@@ -1,11 +1,76 @@
-# Low-Voltage Analog Input Reader Slice
+# Low-Voltage Analog Input Reader (LVAI)
 
-Low-Voltage Analog Input Reader Slice for BREAD.
+LVAI reads six single-ended analog voltages, 0-10 V, into an Arduino
+Nano. Each channel is the same circuit, built around one MCP6004 quad
+op-amp, with two trimmers that set the input window (offset and gain),
+and the firmware samples the channels in the time domain or runs an FFT.
+Three terminals give 5 V to sensors.
 
-## Introduction
+**Board:** S, 70 × 100 mm · **MCU:** Arduino Nano ·
+**Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-The slice reads six single-ended analog voltages into an Arduino Nano.
-Each channel is the same circuit, built around one MCP6004 quad op-amp:
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_LVAI/)
+
+## Connections
+
+Two-position Phoenix MKDS 1,5 terminals (5 mm) on the right-hand edge, top
+to bottom. The channel terminals are marked CH0-CH5 on the silkscreen and
+the supply terminals 5V. The bus socket on this board is J2.
+
+| Ref | Label on the board | What it carries |
+| --- | --- | --- |
+| J3 | CH0 / CH1 | pin 1 CH0 input, pin 2 CH1 input |
+| J4 | CH2 / CH3 | pin 1 CH2 input, pin 2 CH3 input |
+| J5 | CH4 / CH5 | pin 1 CH4 input, pin 2 CH5 input |
+| J6 | 5V | sensor supply: pin 1 5 V (through F1), pin 2 GND |
+| J7 | 5V | sensor supply: pin 1 5 V (through F1), pin 2 GND |
+| J8 | 5V | sensor supply: pin 1 5 V (through F1), pin 2 GND |
+| J1 | 5V I2C Connector (back) | JST SH, 4 pin, bottom edge: pin 1 GND, 2 +5V, 3 I2C_DAT, 4 I2C_CLK |
+
+The inputs are referenced to the slice's GND, pin 2 of J6-J8.
+
+## Nano pin map
+
+| Pin | Net | Purpose |
+| --- | --- | --- |
+| D2 | (E-stop) | E-stop input, LOW = stop: bus E_STOP through R43 (1k), 100k pull-down R44 |
+| D3 | INT | bus INT |
+| D4 | SYNC | bus SYNC |
+| D5 | LED | WS2812B status LED |
+| A3 | CH0_AI | CH0, `CH0(A3)` in the firmware; trimmers RV1 (offset), RV2 (gain) |
+| A7 | CH1_AI | CH1, `CH1(A7)`; RV3, RV4 |
+| A2 | CH2_AI | CH2, `CH2(A2)`; RV5, RV6 |
+| A6 | CH3_AI | CH3, `CH3(A6)`; RV7, RV8 |
+| A1 | CH4_AI | CH4, `CH4(A1)`; RV9, RV10 |
+| A0 | CH5_AI | CH5, `CH5(A0)`; RV11, RV12 |
+| A4 / A5 | I2C_DAT / I2C_CLK | bus I2C |
+
+## Status
+
+- Built: not yet built. The silkscreen title reads
+  `BREAD Slice / Low-Voltage Analog / Input Reader / SLC_LVAI / G3 r1 11-2026`.
+- Tested: no bench records yet. One channel is checked in simulation:
+  `python3 hardware/sim/check.py` from the repo root, with `kicad-cli`
+  and `ngspice` on PATH and Microchip's MCP6001 model fetched as the
+  script's header describes.
+- Known issues:
+  [#2](https://github.com/feastorg/Slice_LVAI/issues/2) (bipolar inputs,
+  for a later revision),
+  [#7](https://github.com/feastorg/Slice_LVAI/issues/7) (core v1
+  follow-ups: passives, buck values, input parts and silk title).
+  The firmware does not read the e-stop yet.
+
+## Use
+
+Firmware: [`firmware/LVAI.ino`](firmware/LVAI.ino). It samples the
+enabled channels in the time domain (16 samples) or runs a 64-point FFT
+and prints the peak frequency, and joins the bus at I2C address 23, the
+default in `slice.yaml`. It does not read the e-stop (D2) yet; when it
+does, it must read it with no internal pull-up, as
+[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
+requires of a G3 board.
+
+### How a channel works
 
 1. **Input divider and protection.** R2 and R4 (22 kΩ each) halve the
    terminal voltage; two BAS416 low-leakage diodes, to 5 V and to GND,
@@ -22,10 +87,11 @@ The voltage at the Nano pin is G · (Vin - Voff), limited to 0-5 V by the
 5 V rail. At G = 1 a channel reads a 5 V wide window of input, from Voff
 to Voff + 5 V; a higher gain narrows the window.
 
-## Inputs
+### Inputs
 
 - **Range:** 0-10 V, unipolar, referenced to the slice's GND (pin 2 of
-  J6-J8). Bipolar inputs are planned for a later revision, see issue #2.
+  J6-J8). Bipolar inputs are planned for a later revision, see
+  [#2](https://github.com/feastorg/Slice_LVAI/issues/2).
 - **Input impedance:** 44 kΩ (R2 + R4).
 - **Protection:** R2 limits the fault current. With +24 V on a terminal,
   D2 (BAS416 to 5 V) holds the divided node at about 5.75 V, 5.9 V at the
@@ -37,22 +103,7 @@ to Voff + 5 V; a higher gain narrows the window.
   1.08 mA in simulation, inside the MCP6004's ±2 mA input current limit.
   The clamps leak at most 5 nA (BAS416, 75 V, 25 °C), about 0.06 mV
   across the 11 kΩ source resistance of the divider. The clamps are
-  revisited with the bipolar input (issue #2).
-
-## Channel map
-
-| Terminal | Channel | Nano pin | Firmware | Offset trimmer | Gain trimmer |
-|---|---|---|---|---|---|
-| J3 pin 1 | CH0 | A3 | `CH0(A3)` | RV1 | RV2 |
-| J3 pin 2 | CH1 | A7 | `CH1(A7)` | RV3 | RV4 |
-| J4 pin 1 | CH2 | A2 | `CH2(A2)` | RV5 | RV6 |
-| J4 pin 2 | CH3 | A6 | `CH3(A6)` | RV7 | RV8 |
-| J5 pin 1 | CH4 | A1 | `CH4(A1)` | RV9 | RV10 |
-| J5 pin 2 | CH5 | A0 | `CH5(A0)` | RV11 | RV12 |
-
-The terminals are marked CH0-CH5 on the silkscreen.
-
-## Usage
+  revisited with the bipolar input (#2).
 
 ### Setting offset and gain
 
@@ -80,21 +131,3 @@ outputs share F1, a resettable fuse (Bourns MF-MSMF030): 300 mA in total
 is removed. The fuse adds up to 3 Ω in series, so expect up to 0.9 V
 less than 5 V at the full 300 mA. The outputs are fed from the slice's
 5 V directly, not through the channels' trimmers.
-
-### Firmware
-
-`firmware/LVAI.ino` samples the enabled channels in the time domain
-(16 samples) or runs a 64-point FFT and prints the peak frequency.
-
-## Documentation
-
-Please refer to the [docs](/docs) for more info.
-
----
-
-<div align="center">
-  <p>
-    <img src="https://img.shields.io/badge/Developed_by-UWO--FAST--et--al-orange" alt="Developed by UWO-FAST et al.">
-    <img src="https://img.shields.io/badge/Powered_by-Open_Source-blue" alt="Powered by Open Source">
-  </p>
-</div>
