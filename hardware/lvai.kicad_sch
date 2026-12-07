@@ -2035,7 +2035,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF X7R"
+		(property "Value" "100n 50V X7R"
 			(at 25.2 87 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3236,7 +3236,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF C0G"
+		(property "Value" "1u 25V C0G"
 			(at 239.141 90.043 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4254,7 +4254,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF X7R"
+		(property "Value" "1u 25V X7R"
 			(at 40.5 88 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4329,7 +4329,7 @@
 					(unit 1)
 				)
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/9d919dd3-7f2b-4f23-af50-06a634423884"
-					(reference "C7")
+					(reference "C23")
 					(unit 1)
 				)
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/ba2b2ebb-68b3-41fa-b050-7f48c7a64abf"
