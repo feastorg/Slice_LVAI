@@ -41,3 +41,4 @@ build/
 # Microchip's MCP6001/2/4 macro model: licensed for use with Microchip parts, not
 # redistributed here; hardware/sim/check.py says where to get it.
 hardware/sim/models/MCP6001.txt
+_gate_out/
