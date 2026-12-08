@@ -14,6 +14,11 @@ hardware:
     thickness: 1.6mm
   mounting:
     pattern: slice-S-v0
+  exceptions:
+  - item: zones.front_io:J1
+    reason: the 5 V I2C jack sits on the bottom edge, 42.4 mm back from the front, with its opening toward the case wall, so a cable reaches it only with the slice out of the case
+    retire_by: the next board revision puts J1 on the front edge
+    issue: 7
   mcu:
     form_factor: nano
   core: v1

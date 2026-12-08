@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "12e3ae4d-1200-42cd-9451-ee42e3a69f5d")
 	(paper "A4")
+	(title_block
+		(title "SLC_LVAI G3 r1")
+		(date "2026-12")
+		(rev "G3 r1")
+	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:MCP6004"
 			(pin_names
@@ -2488,7 +2493,7 @@
 				)
 			)
 		)
-		(property "Value" "22K"
+		(property "Value" "22k"
 			(at 128.27 71.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2498,7 +2503,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 128.27 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -2531,7 +2536,7 @@
 				)
 			)
 		)
-		(property "Part #" "RC1206FR-0722KL"
+		(property "MPN" "RC0805FR-0722KL"
 			(at 128.27 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -2539,17 +2544,6 @@
 			(effects
 				(font
 					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "UPL #" ""
-			(at 128.27 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9906 0.9906)
 				)
 			)
 		)
@@ -2745,7 +2739,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22K"
+		(property "Value" "22k"
 			(at 135.128 70.993 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2756,7 +2750,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 129.54 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2789,7 +2783,7 @@
 				)
 			)
 		)
-		(property "Part #" "RC1206FR-0722KL"
+		(property "MPN" "RC0805FR-0722KL"
 			(at 138.43 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2797,17 +2791,6 @@
 			(effects
 				(font
 					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "UPL #" ""
-			(at 130.81 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9906 0.9906)
 				)
 			)
 		)
@@ -2993,7 +2976,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "1k"
 			(at 227.33 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3003,7 +2986,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 227.33 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -3036,7 +3019,7 @@
 				)
 			)
 		)
-		(property "Part #" "RC1206FR-071KL"
+		(property "MPN" "RC0805FR-071KL"
 			(at 227.33 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -3044,17 +3027,6 @@
 			(effects
 				(font
 					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "UPL #" "1.028"
-			(at 227.33 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9906 0.9906)
 				)
 			)
 		)
@@ -3114,7 +3086,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "1k"
 			(at 140.97 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3124,7 +3096,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 140.97 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -3157,7 +3129,7 @@
 				)
 			)
 		)
-		(property "Part #" "RC1206FR-071KL"
+		(property "MPN" "RC0805FR-071KL"
 			(at 140.97 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -3165,17 +3137,6 @@
 			(effects
 				(font
 					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "UPL #" "1.028"
-			(at 140.97 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9906 0.9906)
 				)
 			)
 		)
@@ -3358,7 +3319,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "1k"
 			(at 96.52 91.0336 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3368,7 +3329,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 96.52 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -3401,7 +3362,7 @@
 				)
 			)
 		)
-		(property "Part #" "RC1206FR-071KL"
+		(property "MPN" "RC0805FR-071KL"
 			(at 96.52 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -3409,17 +3370,6 @@
 			(effects
 				(font
 					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "UPL #" "1.028"
-			(at 96.52 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9906 0.9906)
 				)
 			)
 		)
@@ -3884,7 +3834,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "1k"
 			(at 182.88 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3894,7 +3844,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 182.88 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3927,7 +3877,7 @@
 				)
 			)
 		)
-		(property "Part #" "RC1206FR-071KL"
+		(property "MPN" "RC0805FR-071KL"
 			(at 182.88 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -3935,17 +3885,6 @@
 			(effects
 				(font
 					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "UPL #" "1.028"
-			(at 182.88 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9906 0.9906)
 				)
 			)
 		)
@@ -4005,7 +3944,7 @@
 				)
 			)
 		)
-		(property "Value" "1K"
+		(property "Value" "1k"
 			(at 128.27 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4015,7 +3954,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 128.27 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -4048,7 +3987,7 @@
 				)
 			)
 		)
-		(property "Part #" "RC1206FR-071KL"
+		(property "MPN" "RC0805FR-071KL"
 			(at 128.27 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -4056,17 +3995,6 @@
 			(effects
 				(font
 					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "UPL #" "1.028"
-			(at 128.27 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9906 0.9906)
 				)
 			)
 		)
