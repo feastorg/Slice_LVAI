@@ -20566,7 +20566,6 @@
 				(justify mirror)
 			)
 		)
-		(property ki_fp_filters "C_*")
 		(property "MPN" "CC1206KRX7R9BB104"
 			(at 0 0 180)
 			(layer "B.Fab")
@@ -20580,6 +20579,7 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/2652242f-bdfd-4285-8d2a-ef528f3cd86e")
 		(sheetname "Root")
 		(sheetfile "BREAD_Slice.kicad_sch")
