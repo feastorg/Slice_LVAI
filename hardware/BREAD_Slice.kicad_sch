@@ -5736,7 +5736,7 @@
 		)
 		(uuid "673a9d18-1ffa-42a0-9547-965a127f0d8b")
 	)
-	(text "C23: 100 nF at D1\n(WS2812B) VDD, per its\ndatasheet."
+	(text "C7: 100 nF at D1\n(WS2812B) VDD, per its\ndatasheet."
 		(exclude_from_sim no)
 		(at 68.58 188.595 0)
 		(effects
