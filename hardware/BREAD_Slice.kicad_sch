@@ -5776,6 +5776,17 @@
 		)
 		(uuid "f92bd71f-ceb6-4f3f-9611-25df6b02b7c4")
 	)
+	(text "Build option B (12 V\nto Nano VIN) is not\noffered on this\nrevision; see r2."
+		(exclude_from_sim no)
+		(at 62.23 134.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "6fed7228-b6b0-47e6-bc53-c56ebb1958b4")
+	)
 	(text "F1 (MF-MSMF030)\nfeeds the sensor\n5V on J6-J8 pin 2\nfrom the board\n5V, not the\ntrimmers. 0.30 A\nhold (300 mA\ntotal), trips by\n0.60 A at 23 C."
 		(exclude_from_sim no)
 		(at 69.85 161.29 0)
