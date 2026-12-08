@@ -7247,6 +7247,17 @@
 				)
 			)
 		)
+		(property "MPN" "CC1206KRX7R9BB104"
+			(at 41.91 95.25 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "766a2e42-9241-46e8-ba83-c178ff8e0475")
 		)
