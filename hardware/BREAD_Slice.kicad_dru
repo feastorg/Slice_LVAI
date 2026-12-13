@@ -4,3 +4,10 @@
 (rule "A1 over U7 socket"
 	(constraint courtyard_clearance (min -1.8mm))
 	(condition "(A.Reference == 'A1' && B.Reference == 'U7') || (A.Reference == 'U7' && B.Reference == 'A1')"))
+
+# The bus socket sits on the bus edge by design, so its silk outline reaches the board edge
+# (bread-infra #83). Only that footprint's silk, and only against the board edge.
+(rule "bus socket silk at the bus edge"
+	(constraint silk_clearance)
+	(severity ignore)
+	(condition "A.memberOfFootprint('Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Horizontal') && B.Layer == 'Edge.Cuts'"))
