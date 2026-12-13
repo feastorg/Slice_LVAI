@@ -611,7 +611,7 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -1.4 -3.94)
+			(start -1.4 -2.45)
 			(end -1.4 -1.27)
 			(stroke
 				(width 0.12)
@@ -762,7 +762,7 @@
 		)
 		(fp_line
 			(start 16.64 -3.94)
-			(end -1.4 -3.94)
+			(end 10.1 -3.94)
 			(stroke
 				(width 0.12)
 				(type solid)
