@@ -674,5 +674,7 @@
       "Low Voltage Analog Input5"
     ]
   ],
-  "text_variables": {}
+  "text_variables": {
+    "SOURCE_STAMP": "UNSTAMPED"
+  }
 }
