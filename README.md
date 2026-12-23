@@ -64,19 +64,22 @@ The inputs are referenced to the slice's GND, pin 1 of J6-J8.
   [#2](https://github.com/feastorg/Slice_LVAI/issues/2) (bipolar inputs,
   for a later revision),
   [#7](https://github.com/feastorg/Slice_LVAI/issues/7) (core v1
-  follow-ups: the input parts of build option B and the Nano-to-U7 gap),
-  [#9](https://github.com/feastorg/Slice_LVAI/issues/9) (the firmware does
-  not read the e-stop yet).
+  follow-ups: the input parts of build option B and the Nano-to-U7 gap).
 
 ## Use
 
 Firmware: [`firmware/LVAI.ino`](firmware/LVAI.ino). It samples the
 enabled channels in the time domain (16 samples) or runs a 64-point FFT
 and prints the peak frequency, and joins the bus at I2C address 23, the
-default in `slice.yaml`. It does not read the e-stop (D2) yet; when it
-does, it must read it with no internal pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+default in `slice.yaml`. It answers nothing on the bus yet. Build it with
+`pio run` in `firmware/`; `make -C test/host` there runs its host tests, after
+`pio pkg install`. It has not run on a board.
+
+E-stop: the sketch reads D2 with no internal pull-up, on every loop pass and
+before each channel. The board drives no outputs, so a stop is only reported:
+the status LED is red while D2 is LOW and green otherwise, and each change
+prints `ESTOP,1` (stop) or `ESTOP,0` (released, after 25 ms HIGH) on serial.
+The state is also printed once after boot.
 
 ### How a channel works
 

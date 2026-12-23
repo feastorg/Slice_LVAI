@@ -1,6 +1,8 @@
 #include <Wire.h>
 #include <SPI.h>
 #include <arduinoFFT.h> //import the fft library
+#include <bread_slice_core.h>
+#include <bsc_status_led.h>
 #define SAMPLES 64 //Must be a power of 2
 #define SAMPLING_FREQUENCY 9600 //Hz (1k?) //Was 10000
 arduinoFFT FFT = arduinoFFT(); // create FFT object
@@ -11,6 +13,10 @@ double data;
 int mode;
 
 #define I2C_ADR 23 //Set this however you want
+
+// Bus e-stop, LOW = stop. No internal pull-up: it would hold an open line at run.
+bsc::EStop estop(2, bsc::EStop::NoPullUp);
+bsc::StatusLed statusLed; // D1 on D5
 
 typedef union //Define a float that can be broken up and sent via I2C
 {
@@ -28,6 +34,18 @@ FLOATUNION_t RX_P6;
 
 int Command, arg1, arg2, arg3, arg4, arg5, arg6;
 
+// This board drives no outputs, so a stop is only reported: red or green on
+// the status LED, and "ESTOP,1" or "ESTOP,0" on serial.
+void reportEstop(){
+  statusLed.set(bsc::StatusLed::stateFor(estop.asserted(), false));
+  Serial.print(F("ESTOP,"));
+  Serial.println(estop.asserted() ? 1 : 0);
+}
+
+void pollEstop(){
+  if(estop.poll(millis()) != bsc::EStop::None){reportEstop();}
+}
+
 // Class for defining and using analog channels
 class Channel {
   private:
@@ -43,6 +61,7 @@ class Channel {
         pinMode(pin, INPUT);
       }
       void sample(){
+        pollEstop();
         if(EN){
           for(int i=0; i<16; i++){ //Arbitrarily choose an amount of samples up to 16
             samples[i] = analogRead(pin);
@@ -57,6 +76,7 @@ class Channel {
         }
       }
       void freq(){
+        pollEstop();
         for(int i=0; i<SAMPLES; i++){
           microseconds = micros();    //Overflows after around 70 minutes!
     
@@ -96,6 +116,10 @@ String inputString = "";         // a String to hold incoming data
 boolean stringComplete = false;  // whether the string is complete
 
 void setup() {
+  estop.begin();
+  statusLed.begin();
+  statusLed.set(bsc::StatusLed::Boot);
+
   Wire.begin(I2C_ADR);            // join i2c bus with address #8
   //Wire.onReceive(receiveEvent);   // register event
   //Wire.onRequest(requestEvent);   // register event
@@ -116,10 +140,12 @@ void setup() {
   Serial.begin(115200);
 
   while (!Serial) delay(1); // wait for Serial on Leonardo/Zero, etc
-  delay(500);
+  bsc::bootWait(estop, 1000, nullptr);
+  reportEstop();
 }
 
 void loop() {
+  pollEstop();
 
   switch(mode){
     case 1: //Config
