@@ -79,5 +79,20 @@ int main()
     boot(HIGH);
     CHECK(ledGreen());
     CHECK(Serial.out == "ESTOP,0\r\n");
+    // A sample wait ends on time when micros() wraps inside it, and just before
+    // it wraps. 64 samples of 104 us, with a clock that moves 60 us per call.
+    mode = 3;
+    for (uint32_t before = 0; before < 400; before += 10)
+    {
+        hostUs = 0 - before;
+        hostUsStep = 60;
+        hostMicrosCalls = 0;
+        CH5.EN = 0;
+        loop();
+        if (hostMicrosCalls != 64 * 3)
+            break;
+    }
+    CHECK(hostMicrosCalls == 64 * 3);
+    mode = 0;
     return checkReport("test_estop");
 }

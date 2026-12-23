@@ -6,7 +6,7 @@
 #define SAMPLES 64 //Must be a power of 2
 #define SAMPLING_FREQUENCY 9600 //Hz (1k?) //Was 10000
 arduinoFFT FFT = arduinoFFT(); // create FFT object
-unsigned int sampling_period_us; unsigned long microseconds;
+unsigned int sampling_period_us; uint32_t microseconds;
 double vReal[SAMPLES]; //Real part of FFT array
 double vImag[SAMPLES]; //Imaginary part of FFT array
 double data;
@@ -78,12 +78,13 @@ class Channel {
       void freq(){
         pollEstop();
         for(int i=0; i<SAMPLES; i++){
-          microseconds = micros();    //Overflows after around 70 minutes!
+          microseconds = micros();
     
           vReal[i] = analogRead(pin); //Full Spectrum Line. We can do different segments later.
           vImag[i] = 0;
     
-          while(micros() < (microseconds + sampling_period_us)){}
+          // The elapsed time stays right when micros() wraps, every 71.6 minutes.
+          while((uint32_t)(micros() - microseconds) < sampling_period_us){}
         }
         
         FFT.Windowing(vReal, SAMPLES, FFT_WIN_TYP_HAMMING, FFT_FORWARD);
