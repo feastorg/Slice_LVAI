@@ -225,7 +225,10 @@ void serialEvent() {
         case 2:
           mode = arg1;
       }
-      
+
+      // One line per loop pass: loop() clears the line, and a flood of lines
+      // must not hold off the e-stop or the watchdog.
+      return;
     }
   }
 }

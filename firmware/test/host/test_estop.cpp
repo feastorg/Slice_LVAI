@@ -94,5 +94,13 @@ int main()
     }
     CHECK(hostMicrosCalls == 64 * 3);
     mode = 0;
+    // Two lines at once are two commands, one per pass.
+    Serial.in = "2,3\n2,0\n";
+    serialEvent();
+    CHECK(mode == 3 && Serial.in == "2,0\n");
+    loop();
+    serialEvent();
+    CHECK(mode == 0 && Serial.in.empty());
+    loop();
     return checkReport("test_estop");
 }
