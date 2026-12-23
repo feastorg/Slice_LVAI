@@ -13,21 +13,23 @@ Three terminals give 5 V to sensors.
 
 ## Connections
 
-Two-position Phoenix MKDS 1,5 terminals (5 mm) on the right-hand edge, top
-to bottom. The channel terminals are marked CH0-CH5 on the silkscreen and
-the supply terminals 5V. The bus socket on this board is J2.
+Two-position Phoenix Contact PT 1,5/2-5,0-H screw terminals (1935161, 5 mm)
+on the right-hand edge, top to bottom: 0.2-2.5 mm² (26-14 AWG) wire, 5 mm
+strip length, rated 17.5 A. In each block pin 2 is the upper terminal and
+pin 1 the lower. The silkscreen marks the channel terminals CH0-CH5 and the
+supply terminals 5V and GND. The bus socket on this board is J2.
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J3 | CH0 / CH1 | pin 1 CH0 input, pin 2 CH1 input |
-| J4 | CH2 / CH3 | pin 1 CH2 input, pin 2 CH3 input |
-| J5 | CH4 / CH5 | pin 1 CH4 input, pin 2 CH5 input |
-| J6 | 5V | sensor supply: pin 1 5 V (through F1), pin 2 GND |
-| J7 | 5V | sensor supply: pin 1 5 V (through F1), pin 2 GND |
-| J8 | 5V | sensor supply: pin 1 5 V (through F1), pin 2 GND |
+| J3 | CH0 / CH1 | pin 2 CH0 input, pin 1 CH1 input |
+| J4 | CH2 / CH3 | pin 2 CH2 input, pin 1 CH3 input |
+| J5 | CH4 / CH5 | pin 2 CH4 input, pin 1 CH5 input |
+| J6 | 5V / GND | sensor supply: pin 2 5 V (through F1), pin 1 GND |
+| J7 | 5V / GND | sensor supply: pin 2 5 V (through F1), pin 1 GND |
+| J8 | 5V / GND | sensor supply: pin 2 5 V (through F1), pin 1 GND |
 | J1 | 5V I2C Connector (back) | JST SH, 4 pin, bottom edge: pin 1 GND, 2 +5V, 3 I2C_DAT, 4 I2C_CLK |
 
-The inputs are referenced to the slice's GND, pin 2 of J6-J8.
+The inputs are referenced to the slice's GND, pin 1 of J6-J8.
 
 ## Nano pin map
 
@@ -49,6 +51,12 @@ The inputs are referenced to the slice's GND, pin 2 of J6-J8.
 
 - Built: not yet built. The silkscreen title reads
   `BREAD Slice / Low-Voltage Analog / Input Reader / SLC_LVAI / G3 r1 11-2026`.
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering
+  the hand parts; a break-off tab sits partly in front of D1, and one in front
+  of J1's mounting pad next to pin 4, so hold J1 while snapping that rail.
+  The hand parts are A1, D1, J2-J8, RV1-RV12 (Bourns 3296W-1-103LF) and U2-U7
+  (MCP6004-I/P, in DIP-14 sockets) on the front, and C6, C8, C10, C12, C14,
+  C16 (1 µF C0G) and F1 on the back.
 - Tested: no bench records yet. One channel is checked in simulation:
   `python3 hardware/sim/check.py` from the repo root, with `kicad-cli`
   and `ngspice` on PATH and Microchip's MCP6001 model fetched as the
@@ -57,8 +65,9 @@ The inputs are referenced to the slice's GND, pin 2 of J6-J8.
   [#2](https://github.com/feastorg/Slice_LVAI/issues/2) (bipolar inputs,
   for a later revision),
   [#7](https://github.com/feastorg/Slice_LVAI/issues/7) (core v1
-  follow-ups: passives, buck values, input parts and silk title).
-  The firmware does not read the e-stop yet.
+  follow-ups: the input parts of build option B and the Nano-to-U7 gap),
+  [#9](https://github.com/feastorg/Slice_LVAI/issues/9) (the firmware does
+  not read the e-stop yet).
 
 ## Use
 
@@ -89,7 +98,7 @@ to Voff + 5 V; a higher gain narrows the window.
 
 ### Inputs
 
-- **Range:** 0-10 V, unipolar, referenced to the slice's GND (pin 2 of
+- **Range:** 0-10 V, unipolar, referenced to the slice's GND (pin 1 of
   J6-J8). Bipolar inputs are planned for a later revision, see
   [#2](https://github.com/feastorg/Slice_LVAI/issues/2).
 - **Input impedance:** 44 kΩ (R2 + R4).
@@ -115,6 +124,11 @@ Each channel has two multi-turn trimmers:
   gives G = 1, at 5 kΩ G = 2, at 1 kΩ G = 10. Keep it away from the GND
   end, where the stage runs open loop.
 
+The trimmers are ±10 % parts, but each works as a ratio, so its tolerance and
+most of its ±100 ppm/°C drift cancel. The fixed resistors are 1 % parts: they
+can move the scale and the offset by up to 2 % each, which the steps below
+trim out. At G = 1 the window is therefore 4.9-5.1 V wide.
+
 To set a channel for an input window from Vlow to Vhigh:
 
 1. Turn the gain trimmer to G = 1.
@@ -125,9 +139,9 @@ To set a channel for an input window from Vlow to Vhigh:
 
 ### Sensor supply
 
-J6, J7 and J8 give 5 V (pin 1) and GND (pin 2) for sensors. The three
+J6, J7 and J8 give 5 V (pin 2) and GND (pin 1) for sensors. The three
 outputs share F1, a resettable fuse (Bourns MF-MSMF030): 300 mA in total
-(hold current at 23 °C); it trips by 600 mA and resets once the fault
-is removed. The fuse adds up to 3 Ω in series, so expect up to 0.9 V
-less than 5 V at the full 300 mA. The outputs are fed from the slice's
+(hold current at 23 °C, 200 mA at 60 °C); it trips by 600 mA and resets once
+the fault is removed. The fuse adds up to 3 Ω in series, so expect up to
+0.9 V less than 5 V at the full 300 mA. The outputs are fed from the slice's
 5 V directly, not through the channels' trimmers.
