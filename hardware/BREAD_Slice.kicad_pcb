@@ -14464,7 +14464,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1u 25V C0G"
+		(property "Value" "1u 50V X7R"
 			(at 0 -1.85 90)
 			(layer "B.Fab")
 			(uuid "2fc9e4c9-d5c5-47bf-9176-ec742889cb57")
@@ -14504,7 +14504,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216C0G1E105J160AC"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -14518,7 +14518,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1848"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -19497,7 +19497,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1u 25V C0G"
+		(property "Value" "1u 50V X7R"
 			(at 0 -1.85 90)
 			(layer "B.Fab")
 			(uuid "6759f4ec-8fff-4555-a5b4-d2a68bb310f2")
@@ -19537,7 +19537,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216C0G1E105J160AC"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -19551,7 +19551,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1848"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20211,7 +20211,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1u 25V C0G"
+		(property "Value" "1u 50V X7R"
 			(at 0 -1.85 90)
 			(layer "B.Fab")
 			(uuid "2aa37553-d95e-412e-9351-9204cd974ced")
@@ -20251,7 +20251,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216C0G1E105J160AC"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20265,7 +20265,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1848"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20511,7 +20511,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C12604"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20985,7 +20985,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1u 25V C0G"
+		(property "Value" "1u 50V X7R"
 			(at 0 -1.85 90)
 			(layer "B.Fab")
 			(uuid "c5ae9fe4-e560-4858-acaa-037315deced1")
@@ -21025,7 +21025,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216C0G1E105J160AC"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21039,7 +21039,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1848"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22417,7 +22417,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1u 25V C0G"
+		(property "Value" "1u 50V X7R"
 			(at 0 -1.85 90)
 			(layer "B.Fab")
 			(uuid "8b5a8b43-7287-4334-ad0c-69596e1acb9c")
@@ -22457,7 +22457,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216C0G1E105J160AC"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22471,7 +22471,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1848"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -23966,7 +23966,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1u 25V C0G"
+		(property "Value" "1u 50V X7R"
 			(at 0 -1.85 90)
 			(layer "B.Fab")
 			(uuid "bb8fec05-83bc-4b17-96b2-39921569bbff")
@@ -24006,7 +24006,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C3216C0G1E105J160AC"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -24020,7 +24020,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1848"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")

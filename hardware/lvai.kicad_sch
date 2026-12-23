@@ -1261,7 +1261,7 @@
 		)
 		(uuid "49d7f303-3107-40d5-9e58-ad4bbb0acdec")
 	)
-	(text_box "Attenuates high-frequency noise using a low-pass filter formed by the 1kΩ resistor and the 1μF C0G capacitor (C0G keeps its value over DC bias and temperature, so the corner stays put). Op-amp UxD is configured as a buffer (voltage follower) to maintain signal integrity and ensure a stable filtered analog output.\n\nThe cut-off frequency is:\nfc = 1/(2*pi*R*C)\nfc = 159.15 Hz"
+	(text_box "Attenuates high-frequency noise using a low-pass filter formed by the 1kΩ resistor and the 1μF X7R capacitor (±10%, and up to ±15% more over temperature, so the corner is approximate). Op-amp UxD is configured as a buffer (voltage follower) to maintain signal integrity and ensure a stable filtered analog output.\n\nThe cut-off frequency is:\nfc = 1/(2*pi*R*C)\nfc = 159.15 Hz"
 		(exclude_from_sim no)
 		(at 220.98 101.6 0)
 		(size 50.8 26.67)
@@ -3296,7 +3296,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u 25V C0G"
+		(property "Value" "1u 50V X7R"
 			(at 239.141 90.043 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3340,7 +3340,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3216C0G1E105J160AC"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 236.22 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -3351,7 +3351,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C1848"
 			(at 236.22 88.9 0)
 			(hide yes)
 			(show_name no)

@@ -55,8 +55,7 @@ The inputs are referenced to the slice's GND, pin 1 of J6-J8.
   the hand parts; a break-off tab sits partly in front of D1, and one in front
   of J1's mounting pad next to pin 4, so hold J1 while snapping that rail.
   The hand parts are A1, D1, J2-J8, RV1-RV12 (Bourns 3296W-1-103LF) and U2-U7
-  (MCP6004-I/P, in DIP-14 sockets) on the front, and C6, C8, C10, C12, C14,
-  C16 (1 µF C0G) and F1 on the back.
+  (MCP6004-I/P, in DIP-14 sockets), all on the front.
 - Tested: no bench records yet. One channel is checked in simulation:
   `python3 hardware/sim/check.py` from the repo root, with `kicad-cli`
   and `ngspice` on PATH and Microchip's MCP6001 model fetched as the
@@ -89,8 +88,8 @@ requires of a G3 board.
 3. **Difference stage.** With R3 = R5 = 1 kΩ it outputs Vin - Voff.
 4. **Gain.** A non-inverting stage whose 10 kΩ trimmer sets
    G = 10 kΩ / R(wiper to GND), from 1 upwards.
-5. **Low-pass filter.** 1 kΩ and 1 µF C0G, fc = 1 / (2π · 1 kΩ · 1 µF)
-   = 159 Hz, buffered by a follower into the Nano's ADC.
+5. **Low-pass filter.** 1 kΩ and 1 µF X7R (±10 %), fc = 1 / (2π · 1 kΩ ·
+   1 µF) = 159 Hz nominal, buffered by a follower into the Nano's ADC.
 
 The voltage at the Nano pin is G · (Vin - Voff), limited to 0-5 V by the
 5 V rail. At G = 1 a channel reads a 5 V wide window of input, from Voff
