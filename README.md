@@ -75,6 +75,12 @@ through F1. A higher voltage there reaches the Nano and the op-amps before F1 tr
 
 ## Use
 
+**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
+Nano's +5V. From there current runs back through the buck (L1, then U1's
+internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
+the Loaf shares that bus, so one laptop port may try to power them all. Power
+the Loaf first, or take the Slice out.
+
 Firmware: [`firmware/LVAI.ino`](firmware/LVAI.ino). It samples the
 enabled channels in the time domain (16 samples) or runs a 64-point FFT
 and prints the peak frequency, and joins the bus at I2C address 23, the
@@ -186,6 +192,11 @@ most of its ±100 ppm/°C drift cancel. The fixed resistors are 1 % parts: they
 can move the scale and the offset by up to 2 % each, which the steps below
 trim out. At G = 1 the window is therefore 4.9-5.1 V wide.
 
+One channel shows a window of at most about 4.8 V with these steps. For a 0-5 V sensor
+skip them: GAIN fully counter-clockwise, OFFSET fully clockwise. It then reads 0 to about
+4.97 V. A 0-10 V signal does not fit in one channel: put it on two, one set for each half,
+or divide it before the terminal.
+
 To set a channel for an input window from Vlow to Vhigh:
 
 1. Turn GAIN fully counter-clockwise (G = 1).
@@ -196,8 +207,8 @@ To set a channel for an input window from Vlow to Vhigh:
 5. Check that an input halfway between lands near 510.
 
 Do not trim to 0 or 1023: a channel that has run into its end reads the same for any
-input beyond it. If Vlow is 0 V, turn OFFSET fully clockwise instead: 0 V then reads
-about 0.
+input beyond it. If Vlow is under 0.1 V, turn OFFSET fully clockwise in step 2
+instead: 0 V then reads about 0.
 
 The readings follow the slice's 5 V rail, which is the ADC's reference: if it is 1 %
 high, every reading is about 1 % low. Trim with the slice on the supply it will use.
