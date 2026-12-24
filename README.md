@@ -86,8 +86,8 @@ prints `ESTOP,1` (stop) or `ESTOP,0` (released, after 25 ms HIGH) on serial.
 The state is also printed once after boot.
 
 Watchdog: a 1 s hardware watchdog resets the Nano if the loop hangs; the longest
-loop pass, an FFT of all six channels, takes 0.24 s in simulation. A reset loses
-the mode and the channel enables, so the readings stop, with only CH0 enabled,
+loop pass, printing six channels in the time domain, takes 57 ms in simulation. A
+reset loses the mode and the channel enables, so the readings stop, with only CH0 enabled,
 until they are sent again. After each start the sketch prints an empty line, which
 ends a number that the reset cut short, then `RESET,` and the cause, then the
 e-stop state. The cause is `watchdog`, `power-on`, `brown-out`, `reset pin` or
@@ -99,7 +99,7 @@ tested it.
 
 Wait for each reply before the next serial line, otherwise bytes are lost: the
 receive buffer holds 63, and the sketch takes one line per loop pass, which can
-last 0.24 s.
+last 57 ms.
 
 **A reading of 0 V can also be an unplugged input.** R4 (22 kΩ) pulls an open input
 to GND, so it reads like a real 0 V. An input under the channel's offset reads 0
@@ -108,19 +108,22 @@ set the offset below it.
 
 ### What the FFT can show
 
-The sketch takes 64 samples as fast as the Nano's ADC allows, times them, and
-prints one peak frequency per channel. In simulation the rate is about 8900
-samples a second, so one step of the FFT is about 139 Hz. The filter in front of
-the ADC passes 159 Hz, a little more than one step, so the two fit badly:
+The sketch samples one channel at 1 kHz for 64 ms, prints its peak frequency, and
+goes on to the next enabled channel, from CH0 up. One step of the FFT is 15.6 Hz.
+A reading takes about 90 ms per channel, so all six take about 0.53 s. A serial
+command starts it again at the first channel.
 
-| Input frequency | What is printed |
+| Input frequency | What is printed, in simulation |
 | --- | --- |
-| under 400 Hz | not usable: at 60 Hz the simulation gave anything from 630 to 1900 Hz |
-| 400 Hz to 3.8 kHz | right to within 3 % for one clean tone, but the filter leaves 37 % of its amplitude at 400 Hz, 16 % at 1 kHz and 4 % at 3.8 kHz |
-| above 4.4 kHz | folds back to a lower frequency |
+| under 25 Hz | not usable: less than two steps |
+| 25 to 40 Hz | within 3 Hz |
+| 40 to 480 Hz | within 2.2 Hz for one clean tone. The filter in front of the ADC leaves 71 % of its amplitude at 159 Hz and 31 % at 480 Hz |
+| above 500 Hz | folds back: 600 Hz reads as 400 Hz, 950 Hz as 50 Hz |
 
-With no tone the number means nothing. For signals inside the filter's 159 Hz, use
-mode 2, which prints the samples themselves.
+The filter is too gentle to keep the folded tones out: it leaves 26 % at 600 Hz and
+16 % at 1 kHz. If the signal can hold such frequencies, filter it before the input.
+A constant input prints `nan`, and noise without a tone prints a number that means
+nothing.
 
 ### How a channel works
 
