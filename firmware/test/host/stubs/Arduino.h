@@ -30,7 +30,11 @@ inline int hostAnalog[22]; // what analogRead sees
 inline void (*hostOnAnalogRead)(uint8_t pin) = nullptr;
 
 inline unsigned long millis() { const unsigned long t = hostMs; hostMs += hostMsStep; return t; }
-inline unsigned long micros() { static unsigned long t; return t += 100; }
+// 32 bits, as on the Nano: it wraps after 71.6 minutes.
+inline uint32_t hostUs = 0;
+inline uint32_t hostUsStep = 100;
+inline unsigned long hostMicrosCalls = 0;
+inline uint32_t micros() { hostMicrosCalls++; return hostUs += hostUsStep; }
 inline void delay(unsigned long ms) { hostMs += ms; }
 inline void noInterrupts() {}
 inline void interrupts() {}

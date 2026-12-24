@@ -81,6 +81,15 @@ the status LED is red while D2 is LOW and green otherwise, and each change
 prints `ESTOP,1` (stop) or `ESTOP,0` (released, after 25 ms HIGH) on serial.
 The state is also printed once after boot.
 
+Watchdog: a 1 s hardware watchdog resets the Nano if the loop hangs; the longest
+loop pass, an FFT of all six channels, takes 0.24 s in simulation. A reset loses
+the mode and the channel enables, so the readings stop, with only CH0 enabled,
+until they are sent again. `ESTOP,0` or `ESTOP,1` with no e-stop change is the
+line printed after a reset. Recovery needs a Nano with the "New Bootloader"
+(optiboot): the old one (ATmegaBOOT) leaves the watchdog running after the reset,
+so the Nano keeps resetting. I read that in the bootloaders' sources and have not
+tested it.
+
 ### How a channel works
 
 1. **Input divider and protection.** R2 and R4 (22 kΩ each) halve the

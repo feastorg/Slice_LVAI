@@ -1,12 +1,13 @@
 #include <Wire.h>
 #include <SPI.h>
 #include <arduinoFFT.h> //import the fft library
+#include <avr/wdt.h>
 #include <bread_slice_core.h>
 #include <bsc_status_led.h>
 #define SAMPLES 64 //Must be a power of 2
 #define SAMPLING_FREQUENCY 9600 //Hz (1k?) //Was 10000
 arduinoFFT FFT = arduinoFFT(); // create FFT object
-unsigned int sampling_period_us; unsigned long microseconds;
+unsigned int sampling_period_us; uint32_t microseconds;
 double vReal[SAMPLES]; //Real part of FFT array
 double vImag[SAMPLES]; //Imaginary part of FFT array
 double data;
@@ -78,12 +79,13 @@ class Channel {
       void freq(){
         pollEstop();
         for(int i=0; i<SAMPLES; i++){
-          microseconds = micros();    //Overflows after around 70 minutes!
+          microseconds = micros();
     
           vReal[i] = analogRead(pin); //Full Spectrum Line. We can do different segments later.
           vImag[i] = 0;
     
-          while(micros() < (microseconds + sampling_period_us)){}
+          // The elapsed time stays right when micros() wraps, every 71.6 minutes.
+          while((uint32_t)(micros() - microseconds) < sampling_period_us){}
         }
         
         FFT.Windowing(vReal, SAMPLES, FFT_WIN_TYP_HAMMING, FFT_FORWARD);
@@ -116,6 +118,7 @@ String inputString = "";         // a String to hold incoming data
 boolean stringComplete = false;  // whether the string is complete
 
 void setup() {
+  wdt_disable();
   estop.begin();
   statusLed.begin();
   statusLed.set(bsc::StatusLed::Boot);
@@ -142,9 +145,13 @@ void setup() {
   while (!Serial) delay(1); // wait for Serial on Leonardo/Zero, etc
   bsc::bootWait(estop, 1000, nullptr);
   reportEstop();
+  // The longest loop pass is 235 ms in simulation: an FFT of all six channels
+  // and the reply to a serial line.
+  wdt_enable(WDTO_1S);
 }
 
 void loop() {
+  wdt_reset();
   pollEstop();
 
   switch(mode){
@@ -224,7 +231,10 @@ void serialEvent() {
         case 2:
           mode = arg1;
       }
-      
+
+      // One line per loop pass: loop() clears the line, and a flood of lines
+      // must not hold off the e-stop or the watchdog.
+      return;
     }
   }
 }
