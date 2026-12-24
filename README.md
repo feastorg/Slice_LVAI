@@ -88,11 +88,18 @@ The state is also printed once after boot.
 Watchdog: a 1 s hardware watchdog resets the Nano if the loop hangs; the longest
 loop pass, an FFT of all six channels, takes 0.24 s in simulation. A reset loses
 the mode and the channel enables, so the readings stop, with only CH0 enabled,
-until they are sent again. `ESTOP,0` or `ESTOP,1` with no e-stop change is the
-line printed after a reset. Recovery needs a Nano with the "New Bootloader"
-(optiboot): the old one (ATmegaBOOT) leaves the watchdog running after the reset,
-so the Nano keeps resetting. I read that in the bootloaders' sources and have not
+until they are sent again. After each start the sketch prints an empty line, which
+ends a number that the reset cut short, then `RESET,` and the cause, then the
+e-stop state. The cause is `watchdog`, `power-on`, `brown-out`, `reset pin` or
+`unknown`; behind optiboot, which hides it from the sketch, it is usually `unknown`.
+Recovery works with the "New Bootloader" (optiboot) and with no bootloader. With
+the old one (ATmegaBOOT) the Nano may keep resetting before it reaches the sketch,
+until its power is cycled: I read that in the bootloader's source and have not
 tested it.
+
+Wait for each reply before the next serial line, otherwise bytes are lost: the
+receive buffer holds 63, and the sketch takes one line per loop pass, which can
+last 0.24 s.
 
 ### How a channel works
 

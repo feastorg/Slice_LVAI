@@ -39,6 +39,7 @@ static unsigned long enabledAt;
 static void onDisable()
 {
     disables++;
+    CHECK(!hostWdtOn);
     CHECK(hostMode[ESTOP] == -1); // before anything else in setup()
 }
 static void onEnable()
@@ -56,7 +57,8 @@ int main()
     boot(LOW);
     CHECK(hostMode[ESTOP] == INPUT);
     CHECK(ledRed());
-    CHECK(printed("ESTOP,1\r\n"));
+    CHECK(Serial.out == "\r\nRESET,watchdog\r\nESTOP,1\r\n");
+    CHECK(MCUSR == 0);
 
     // The watchdog, still on after its own reset, goes off first and comes on
     // after the boot second. Each pass resets it once.
@@ -105,7 +107,7 @@ int main()
     // Released at power-up.
     boot(HIGH);
     CHECK(ledGreen());
-    CHECK(Serial.out == "ESTOP,0\r\n");
+    CHECK(Serial.out == "\r\nRESET,unknown\r\nESTOP,0\r\n");
     // A sample wait ends on time when micros() wraps inside it, and just before
     // it wraps. 64 samples of 104 us, with a clock that moves 60 us per call.
     mode = 3;

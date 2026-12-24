@@ -117,7 +117,21 @@ Channel CH5(A0);
 String inputString = "";         // a String to hold incoming data
 boolean stringComplete = false;  // whether the string is complete
 
+// What reset the Nano, from the flags in MCUSR. optiboot clears them before the
+// sketch starts, so behind it this is usually "unknown".
+const __FlashStringHelper *resetCause(uint8_t flags) {
+  if (flags & _BV(WDRF)) return F("watchdog");
+  if (flags & _BV(PORF)) return F("power-on");
+  if (flags & _BV(BORF)) return F("brown-out");
+  if (flags & _BV(EXTRF)) return F("reset pin");
+  return F("unknown");
+}
+
 void setup() {
+  // The flag of a watchdog reset keeps the watchdog on, at 16 ms, whatever
+  // wdt_disable() does. Without a bootloader nothing else clears it.
+  const uint8_t resetFlags = MCUSR;
+  MCUSR = 0;
   wdt_disable();
   estop.begin();
   statusLed.begin();
@@ -144,6 +158,9 @@ void setup() {
 
   while (!Serial) delay(1); // wait for Serial on Leonardo/Zero, etc
   bsc::bootWait(estop, 1000, nullptr);
+  Serial.println(); // ends a line that the reset cut short
+  Serial.print(F("RESET,"));
+  Serial.println(resetCause(resetFlags));
   reportEstop();
   // The longest loop pass is 235 ms in simulation: an FFT of all six channels
   // and the reply to a serial line.
