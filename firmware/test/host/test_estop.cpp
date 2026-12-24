@@ -1,6 +1,6 @@
 // The e-stop on D2: read without a pull-up, and reported on the status LED
 // and on serial, between channels too. Also the serial commands, the FFT's
-// sample wait and the watchdog.
+// sampling rate and the watchdog.
 #include <Arduino.h>
 #include "check.h"
 #include "../../LVAI.ino"
@@ -33,6 +33,9 @@ static void tap(uint8_t pin)
 {
     hostLevel[ESTOP] = pin == A3 ? LOW : HIGH;
 }
+
+static uint32_t conversionUs;
+static void convert(uint8_t) { hostUs += conversionUs; }
 
 static int disables, enables;
 static unsigned long enabledAt;
@@ -108,20 +111,22 @@ int main()
     boot(HIGH);
     CHECK(ledGreen());
     CHECK(Serial.out == "\r\nRESET,unknown\r\nESTOP,0\r\n");
-    // A sample wait ends on time when micros() wraps inside it, and just before
-    // it wraps. 64 samples of 104 us, with a clock that moves 60 us per call.
+    // The FFT gets the rate the samples really had, also when micros() wraps
+    // inside them. Here a conversion takes 112 us, or 100 us.
     mode = 3;
-    for (uint32_t before = 0; before < 400; before += 10)
-    {
-        hostUs = 0 - before;
-        hostUsStep = 60;
-        hostMicrosCalls = 0;
-        CH5.EN = 0;
-        loop();
-        if (hostMicrosCalls != 64 * 3)
-            break;
-    }
-    CHECK(hostMicrosCalls == 64 * 3);
+    CH5.EN = 0;
+    hostUsStep = 0;
+    hostOnAnalogRead = convert;
+    for (uint32_t us : {112, 100})
+        for (uint32_t before : {4000000u, 5000u, 1u, 0u})
+        {
+            conversionUs = us;
+            hostUs = 0 - before;
+            hostFftRate = 0;
+            loop();
+            CHECK(fabs(hostFftRate - 1e6 / us) < 0.01);
+        }
+    hostOnAnalogRead = nullptr;
     mode = 0;
     // Two lines at once are two commands, one per pass.
     Serial.in = "2,3\n2,0\n";

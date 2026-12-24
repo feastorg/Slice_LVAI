@@ -101,6 +101,27 @@ Wait for each reply before the next serial line, otherwise bytes are lost: the
 receive buffer holds 63, and the sketch takes one line per loop pass, which can
 last 0.24 s.
 
+**A reading of 0 V can also be an unplugged input.** R4 (22 kΩ) pulls an open input
+to GND, so it reads like a real 0 V. An input under the channel's offset reads 0
+too. If the difference matters, use a sensor whose lowest output is above 0 V, and
+set the offset below it.
+
+### What the FFT can show
+
+The sketch takes 64 samples as fast as the Nano's ADC allows, times them, and
+prints one peak frequency per channel. In simulation the rate is about 8900
+samples a second, so one step of the FFT is about 139 Hz. The filter in front of
+the ADC passes 159 Hz, a little more than one step, so the two fit badly:
+
+| Input frequency | What is printed |
+| --- | --- |
+| under 400 Hz | not usable: at 60 Hz the simulation gave anything from 630 to 1900 Hz |
+| 400 Hz to 3.8 kHz | right to within 3 % for one clean tone, but the filter leaves 37 % of its amplitude at 400 Hz, 16 % at 1 kHz and 4 % at 3.8 kHz |
+| above 4.4 kHz | folds back to a lower frequency |
+
+With no tone the number means nothing. For signals inside the filter's 159 Hz, use
+mode 2, which prints the samples themselves.
+
 ### How a channel works
 
 1. **Input divider and protection.** R2 and R4 (22 kΩ each) halve the
