@@ -42,7 +42,7 @@ through F1. A higher voltage there reaches the Nano and the op-amps before F1 tr
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | (E-stop) | E-stop input, LOW = stop: bus E_STOP through R43 (1k), 100k pull-down R44 |
+| D2 | (E-stop) | E-stop input, LOW = stop, through the buffer U8 |
 | D3 | INT | bus INT |
 | D4 | SYNC | bus SYNC |
 | D5 | LED | WS2812B status LED |
@@ -87,9 +87,9 @@ default in `slice.yaml`. It answers nothing on the bus yet. Build it with
 `pio run` in `firmware/`; `make -C test/host` there runs its host tests, after
 `pio pkg install`. It has not run on a board.
 
-**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
-Slice that drives it high keeps every Slice running. Do not run example sketches that use
-pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U8 keeps
+such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
+Do not run example sketches that use pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
 ([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
 The sketch reads D2 on every loop pass and before each channel. The board drives no outputs, so a stop is only reported:
