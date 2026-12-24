@@ -12052,7 +12052,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "000b14f2-fa25-4275-a0ca-afa732dcaee3")
@@ -12092,7 +12092,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -12106,7 +12106,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -16131,7 +16131,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "45e40cb1-0308-4ddf-ab11-5bc795c7f009")
@@ -16171,7 +16171,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -16185,7 +16185,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -16491,7 +16491,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "47009903-ec93-42eb-a1b1-f1acc2de7293")
@@ -16531,7 +16531,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -16545,7 +16545,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -17147,7 +17147,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "bc8987a6-f22e-4e8b-b61b-b0e21b9ce9e0")
@@ -17187,7 +17187,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -17201,7 +17201,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -19320,7 +19320,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "100bd673-e164-4fd4-ad94-15a564026556")
@@ -19360,7 +19360,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -19374,7 +19374,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20034,7 +20034,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "0b6581f3-5759-401a-bff2-8cc479adec9a")
@@ -20074,7 +20074,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20088,7 +20088,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20808,7 +20808,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "83d9e928-a900-4e5e-82a4-53f5ed835eb4")
@@ -20848,7 +20848,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -20862,7 +20862,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -23064,7 +23064,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "981636d8-4949-49ef-9962-a392eed4de8f")
@@ -23104,7 +23104,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -23118,7 +23118,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -24613,7 +24613,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "afb34a9d-1102-4df9-8792-255507eb23a0")
@@ -24653,7 +24653,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -24667,7 +24667,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26086,7 +26086,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "00f2a5f5-913d-4f2f-9c87-85da52d6534d")
@@ -26126,7 +26126,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26140,7 +26140,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27637,7 +27637,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "c3041b1e-bb47-4109-b062-84c5298fd5dd")
@@ -27677,7 +27677,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27691,7 +27691,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28476,7 +28476,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(uuid "f6efe770-ea46-4ed5-80f4-806636675f0f")
@@ -28516,7 +28516,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28530,7 +28530,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29295,6 +29295,116 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
+	)
+	(gr_text "OFFSET"
+		(at 164.27 40.95 0)
+		(layer "F.SilkS")
+		(uuid "ac999ad8-8499-5e16-89d7-306f25fa5a02")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GAIN"
+		(at 174.49 40.95 0)
+		(layer "F.SilkS")
+		(uuid "faf9a996-9d7a-5e9e-b817-d371e3025b7c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "OFFSET"
+		(at 137.68 45.9 0)
+		(layer "F.SilkS")
+		(uuid "d4175b57-4890-5cd3-8055-7c339cc28200")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GAIN"
+		(at 147.9 45.9 0)
+		(layer "F.SilkS")
+		(uuid "a52d92dd-3d86-5c45-a60b-751bcd796814")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CH0"
+		(at 158.3 44.25 90)
+		(layer "F.SilkS")
+		(uuid "c0886de0-ba69-5e80-baa7-e0904c515ec1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CH2"
+		(at 158.3 60.45 90)
+		(layer "F.SilkS")
+		(uuid "895c7d19-d262-55f1-87c3-3c9a4bb66835")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CH4"
+		(at 158.3 76.65 90)
+		(layer "F.SilkS")
+		(uuid "1dbaca40-5135-5254-a34c-6bc2341b1bfc")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CH1"
+		(at 131.6 49.25 90)
+		(layer "F.SilkS")
+		(uuid "1269fe0c-78b4-59ad-90f8-9ac5c5bca687")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CH3"
+		(at 131.6 65.45 90)
+		(layer "F.SilkS")
+		(uuid "75d0f3bd-0071-5608-b899-ca82f43a0595")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CH5"
+		(at 131.6 81.65 90)
+		(layer "F.SilkS")
+		(uuid "6f3c24a4-b90b-5dcd-9b81-e3e40e3bfd94")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
 	)
 	(gr_text "${SOURCE_STAMP}"
 		(at 155.67 66.6 90)

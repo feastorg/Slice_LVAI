@@ -3174,7 +3174,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 140.97 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3217,7 +3217,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 140.97 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -3228,7 +3228,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 140.97 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4131,7 +4131,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 128.27 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4174,7 +4174,7 @@
 				)
 			)
 		)
-		(property "MPN" "0805W8F1001T5E"
+		(property "MPN" "0805W8F1002T5E"
 			(at 128.27 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -4185,7 +4185,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17513"
+		(property "LCSC" "C17414"
 			(at 128.27 82.55 0)
 			(hide yes)
 			(show_name no)

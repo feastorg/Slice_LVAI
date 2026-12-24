@@ -35,6 +35,9 @@ in a 3.3 V Qwiic module.
 
 The inputs are referenced to the slice's GND, pin 1 of J6-J8.
 
+**Never put 12 V or 24 V on a 5V terminal (J6-J8).** These are outputs, joined to the slice's own +5 V
+through F1. A higher voltage there reaches the Nano and the op-amps before F1 trips.
+
 ## Nano pin map
 
 | Pin | Net | Purpose |
@@ -71,6 +74,12 @@ The inputs are referenced to the slice's GND, pin 1 of J6-J8.
   follow-ups: the input parts of build option B and the Nano-to-U7 gap).
 
 ## Use
+
+**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
+Nano's +5V. From there current runs back through the buck (L1, then U1's
+internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
+the Loaf shares that bus, so one laptop port may try to power them all. Power
+the Loaf first, or take the Slice out.
 
 Firmware: [`firmware/LVAI.ino`](firmware/LVAI.ino). It samples the
 enabled channels in the time domain (16 samples) or runs a 64-point FFT
@@ -136,15 +145,17 @@ nothing.
    limit the divided node in a fault (see Protection below).
 2. **Offset.** A 10 kΩ trimmer sets a reference voltage, Voff (0-5 V),
    buffered by a follower.
-3. **Difference stage.** With R3 = R5 = 1 kΩ it outputs Vin - Voff.
+3. **Difference stage.** With R3 = R5 = 10 kΩ it outputs Vin - Voff.
 4. **Gain.** A non-inverting stage whose 10 kΩ trimmer sets
    G = 10 kΩ / R(wiper to GND), from 1 upwards.
 5. **Low-pass filter.** 1 kΩ and 1 µF X7R (±10 %), fc = 1 / (2π · 1 kΩ ·
    1 µF) = 159 Hz nominal, buffered by a follower into the Nano's ADC.
 
-The voltage at the Nano pin is G · (Vin - Voff), limited to 0-5 V by the
-5 V rail. At G = 1 a channel reads a 5 V wide window of input, from Voff
-to Voff + 5 V; a higher gain narrows the window.
+The voltage at the Nano pin is G · (Vin - Voff). The op-amps stop just short of
+the rails: about 1 mV to 4.98 V in simulation, 25 mV from each rail at most by the
+MCP6004's datasheet. So a channel stops at about 1018 counts and never reaches
+1023. At G = 1 a channel reads a window of input almost 5 V wide, from Voff; a
+higher gain narrows the window.
 
 ### Inputs
 
@@ -166,26 +177,41 @@ to Voff + 5 V; a higher gain narrows the window.
 
 ### Setting offset and gain
 
-Each channel has two multi-turn trimmers:
+Each channel has two multi-turn trimmers, side by side: OFFSET on the left, GAIN on
+the right. The channel number stands to the left of each pair. CH0, CH2 and CH4 are
+the column nearer the input terminals; CH1, CH3 and CH5 are the column nearer the bus.
 
 - **Offset** sets Voff = 5 V · R(wiper to GND) / 10 kΩ, the input voltage
-  that reads as 0.
+  that reads as 0. Clockwise lowers Voff, so the reading goes up.
 - **Gain** sets G = 10 kΩ / R(wiper to GND). The wiper at the top end
-  gives G = 1, at 5 kΩ G = 2, at 1 kΩ G = 10. Keep it away from the GND
-  end, where the stage runs open loop.
+  gives G = 1, at 5 kΩ G = 2, at 1 kΩ G = 10. Clockwise raises G. Keep it away from
+  the GND (clockwise) end, where the stage runs open loop.
 
 The trimmers are ±10 % parts, but each works as a ratio, so its tolerance and
 most of its ±100 ppm/°C drift cancel. The fixed resistors are 1 % parts: they
 can move the scale and the offset by up to 2 % each, which the steps below
 trim out. At G = 1 the window is therefore 4.9-5.1 V wide.
 
+One channel shows a window of at most about 4.8 V with these steps. For a 0-5 V sensor
+skip them: GAIN fully counter-clockwise, OFFSET fully clockwise. It then reads 0 to about
+4.97 V. A 0-10 V signal does not fit in one channel: put it on two, one set for each half,
+or divide it before the terminal.
+
 To set a channel for an input window from Vlow to Vhigh:
 
-1. Turn the gain trimmer to G = 1.
-2. Apply Vlow and turn the offset trimmer until the channel just reads
-   above 0.
-3. Apply Vhigh and turn the gain trimmer until the channel reads just
-   below full scale (1023). G = 5 V / (Vhigh - Vlow) at most.
+1. Turn GAIN fully counter-clockwise (G = 1).
+2. Apply Vlow. Turn OFFSET until the channel reads about 20 counts.
+3. Apply Vhigh. Turn GAIN until the channel reads about 1000 counts.
+4. The gain also multiplies the 20 counts at Vlow, so repeat steps 2 and 3 until both
+   readings hold.
+5. Check that an input halfway between lands near 510.
+
+Do not trim to 0 or 1023: a channel that has run into its end reads the same for any
+input beyond it. If Vlow is under 0.1 V, turn OFFSET fully clockwise in step 2
+instead: 0 V then reads about 0.
+
+The readings follow the slice's 5 V rail, which is the ADC's reference: if it is 1 %
+high, every reading is about 1 % low. Trim with the slice on the supply it will use.
 
 ### Sensor supply
 
@@ -194,4 +220,5 @@ outputs share F1, a resettable fuse (Bourns MF-MSMF030): 300 mA in total
 (hold current at 23 °C, 200 mA at 60 °C); it trips by 600 mA and resets once
 the fault is removed. The fuse adds up to 3 Ω in series, so expect up to
 0.9 V less than 5 V at the full 300 mA. The outputs are fed from the slice's
-5 V directly, not through the channels' trimmers.
+5 V directly, not through the channels' trimmers. A short on one of them pulls the slice's
++5 V down until F1 trips, so the Nano resets.

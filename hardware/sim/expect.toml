@@ -5,7 +5,7 @@
 # Stages (refs of channel 0):
 #   in_div = Vin * R4 / (R2 + R4) = Vin / 2           R2 = R4 = 22k; D2/D3 BAS416 to 5V/GND
 #   Vref   = 5 V * a1                                  RV1 10k, a1 = R(wiper to GND) / 10k; U2A follower (R1 1k)
-#   U2B    = in_div * (1 + R5/R3) - Vref * R5/R3       R3 = R5 = 1k  ->  Vin - Vref
+#   U2B    = in_div * (1 + R5/R3) - Vref * R5/R3       R3 = R5 = 10k  ->  Vin - Vref
 #   U2C    = U2B * 10k / R(wiper to GND) = U2B / a2    RV2 10k; R6 1k carries no current
 #   CH0_AI = U2C through R7 1k / C6 1 uF (fc = 1 / (2 pi R7 C6) = 159.15 Hz), U2D follower
 # Fault: in_div is held near a rail (D2 above 5 V; below GND U2B's own input diode conducts
@@ -33,6 +33,29 @@ analysis = "op"
 vin = 2.8
 offset = 0.5
 gain = 0.2
+
+# G 1, no offset, 95 % of full scale: the op-amps drive R3 + R5 near the rail
+[[case]]
+name = "near_rail"
+analysis = "op"
+vin = 4.75
+offset = 0.0
+gain = 1.0
+
+# the highest and the lowest voltage a channel can put on the Nano's pin
+[[case]]
+name = "top"
+analysis = "op"
+vin = 7.0
+offset = 0.0
+gain = 1.0
+
+[[case]]
+name = "bottom"
+analysis = "op"
+vin = 0.0
+offset = 0.2
+gain = 1.0
 
 [[case]]
 name = "fault_pos"
@@ -100,6 +123,27 @@ name = "ch0_ai"
 expr = "v(ch0_ai)"
 expect = 1.5          # (2.8 - 2.5) * 10k / 2k
 rtol = 0.05
+
+# near_rail: Vin 4.75 V, Vref 0 V, G 1. With R3 = R5 = 1k U2B has to source 2.4 mA and falls
+# short of the rail: 4.66 V, 1.9 % low. The limit is 0.5 %, 5 counts of the ADC.
+[[measure]]
+case = "near_rail"
+name = "ch0_ai"
+expr = "v(ch0_ai)"
+expect = 4.75
+rtol = 0.005
+
+[[measure]]
+case = "top"
+name = "ch0_ai"
+expr = "v(ch0_ai)"
+# informational: full scale stops here
+
+[[measure]]
+case = "bottom"
+name = "ch0_ai"
+expr = "v(ch0_ai)"
+# informational
 
 # faults on the terminal
 [[measure]]
