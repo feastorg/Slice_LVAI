@@ -87,7 +87,7 @@ the mode and the channel enables, so the readings stop, with only CH0 enabled,
 until they are sent again. After each start the sketch prints an empty line, which
 ends a number that the reset cut short, then `RESET,` and the cause, then the
 e-stop state. The cause is `watchdog`, `power-on`, `brown-out`, `reset pin` or
-`unknown`; behind optiboot, which hides it from the sketch, it is always `unknown`.
+`unknown`; behind optiboot, which hides it from the sketch, it is usually `unknown`.
 Recovery works with the "New Bootloader" (optiboot) and with no bootloader. With
 the old one (ATmegaBOOT) the Nano may keep resetting before it reaches the sketch,
 until its power is cycled: I read that in the bootloader's source and have not

@@ -118,7 +118,7 @@ String inputString = "";         // a String to hold incoming data
 boolean stringComplete = false;  // whether the string is complete
 
 // What reset the Nano, from the flags in MCUSR. optiboot clears them before the
-// sketch starts, so behind it this is always "unknown".
+// sketch starts, so behind it this is usually "unknown".
 const __FlashStringHelper *resetCause(uint8_t flags) {
   if (flags & _BV(WDRF)) return F("watchdog");
   if (flags & _BV(PORF)) return F("power-on");
