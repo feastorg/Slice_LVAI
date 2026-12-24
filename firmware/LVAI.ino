@@ -15,7 +15,7 @@ int fftCount = 0; //samples taken for the FFT in hand
 
 #define I2C_ADR 23 //Set this however you want
 
-// Bus e-stop, LOW = stop. No internal pull-up: it would hold an open line at run.
+// Bus e-stop through the buffer U8, LOW = stop. No internal pull-up: U8 drives D2.
 bsc::EStop estop(2, bsc::EStop::NoPullUp);
 bsc::StatusLed statusLed; // D1 on D5
 

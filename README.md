@@ -42,7 +42,7 @@ through F1. A higher voltage there reaches the Nano and the op-amps before F1 tr
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | (E-stop) | E-stop input, LOW = stop: bus E_STOP through R43 (1k), 100k pull-down R44 |
+| D2 | (E-stop) | E-stop input, LOW = stop, through the buffer U8 |
 | D3 | INT | bus INT |
 | D4 | SYNC | bus SYNC |
 | D5 | LED | WS2812B status LED |
@@ -75,11 +75,10 @@ through F1. A higher voltage there reaches the Nano and the op-amps before F1 tr
 
 ## Use
 
-**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
-Nano's +5V. From there current runs back through the buck (L1, then U1's
-internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
-the Loaf shares that bus, so one laptop port may try to power them all. Power
-the Loaf first, or take the Slice out.
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at
+most), so it stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an
+unpowered Loaf: do not plug USB into a Slice there. Unplug it before you switch the Loaf off: other
+Slices may lack this protection.
 
 Firmware: [`firmware/LVAI.ino`](firmware/LVAI.ino). It samples the
 enabled channels in the time domain (16 samples) or runs a 64-point FFT
@@ -88,8 +87,12 @@ default in `slice.yaml`. It answers nothing on the bus yet. Build it with
 `pio run` in `firmware/`; `make -C test/host` there runs its host tests, after
 `pio pkg install`. It has not run on a board.
 
-E-stop: the sketch reads D2 with no internal pull-up, on every loop pass and
-before each channel. The board drives no outputs, so a stop is only reported:
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U8 keeps
+such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
+Do not run example sketches that use pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
+The sketch reads D2 on every loop pass and before each channel. The board drives no outputs, so a stop is only reported:
 the status LED is red while D2 is LOW and green otherwise, and each change
 prints `ESTOP,1` (stop) or `ESTOP,0` (released, after 25 ms HIGH) on serial.
 The state is also printed once after boot.
