@@ -210,8 +210,26 @@ Do not trim to 0 or 1023: a channel that has run into its end reads the same for
 input beyond it. If Vlow is under 0.1 V, turn OFFSET fully clockwise in step 2
 instead: 0 V then reads about 0.
 
-The readings follow the slice's 5 V rail, which is the ADC's reference: if it is 1 %
-high, every reading is about 1 % low. Trim with the slice on the supply it will use.
+The readings follow the slice's 5 V rail, which is the ADC's reference. **Trim with all sensors connected
+and powered, on the supply the slice will use:** 300 mA more on J6-J8 lowers the rail by about 0.6 %
+(AP63205 datasheet, Figure 6), and readings then rise by 6 counts at a 5 V input and 12 counts at 10 V.
+Trim again after you add or remove a sensor.
+
+### Accuracy
+
+After trimming, expect a reading within about ±2 % of the window for a 0-5 V input, and ±3 % for a window
+that ends at 10 V, over ±25 °C. This is a calculated worst case at G = 1, not measured:
+
+| Source | 0-5 V window | 5-10 V window |
+| --- | --- | --- |
+| 5 V rail, ±1 % (4.95 to 5.05 V) | ±10 counts | ±20 counts |
+| R2-R5 and their like, ±100 ppm/°C each | ±5 counts | ±5 counts |
+| MCP6004 common-mode error, 60 dB at least | up to ±3 counts | up to ±3 counts |
+| Nano's ADC, typical | ±2 counts | ±2 counts |
+
+One count is 4.9 mV. The rail's error grows with the input voltage, not with the reading, so an offset does
+not reduce it, and a gain above 1 multiplies the first three rows. If ±2 % is too much, compare with a
+meter at the terminal, at the temperature and sensor load of the measurement.
 
 ### Sensor supply
 
