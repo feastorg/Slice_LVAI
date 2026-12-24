@@ -88,8 +88,12 @@ default in `slice.yaml`. It answers nothing on the bus yet. Build it with
 `pio run` in `firmware/`; `make -C test/host` there runs its host tests, after
 `pio pkg install`. It has not run on a board.
 
-E-stop: the sketch reads D2 with no internal pull-up, on every loop pass and
-before each channel. The board drives no outputs, so a stop is only reported:
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
+The sketch reads D2 on every loop pass and before each channel. The board drives no outputs, so a stop is only reported:
 the status LED is red while D2 is LOW and green otherwise, and each change
 prints `ESTOP,1` (stop) or `ESTOP,0` (released, after 25 ms HIGH) on serial.
 The state is also printed once after boot.
