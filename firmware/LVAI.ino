@@ -5,11 +5,13 @@
 #include <bread_slice_core.h>
 #include <bsc_status_led.h>
 #define SAMPLES 64 //Must be a power of 2
+#define SAMPLE_US 1000 //1 kHz, for the 159 Hz filter in front of the ADC
 arduinoFFT FFT = arduinoFFT(); // create FFT object
 double vReal[SAMPLES]; //Real part of FFT array
 double vImag[SAMPLES]; //Imaginary part of FFT array
 double data;
 int mode;
+int fftCount = 0; //samples taken for the FFT in hand
 
 #define I2C_ADR 23 //Set this however you want
 
@@ -74,22 +76,28 @@ class Channel {
           }
         }
       }
-      void freq(){
-        pollEstop();
-        // Samples back to back: analogRead() sets the pace, about 112 us each.
-        uint32_t start = micros();
-        for(int i=0; i<SAMPLES; i++){
-          vReal[i] = analogRead(pin); //Full Spectrum Line. We can do different segments later.
-          vImag[i] = 0;
-        }
-        // The rate they really had, in Hz. The elapsed time stays right when
-        // micros() wraps, every 71.6 minutes.
-        double rate = SAMPLES * 1e6 / (uint32_t)(micros() - start);
-        
+      // Takes one sample if it is due, so that loop() goes on in between. True
+      // once the channel is done.
+      bool freq(){
+        static uint32_t start;
+        if(fftCount == 0){start = micros();}
+        // The elapsed time stays right when micros() wraps, every 71.6 minutes.
+        uint32_t elapsed = micros() - start;
+        if(elapsed < (uint32_t)fftCount * SAMPLE_US){return false;}
+        vReal[fftCount] = analogRead(pin); //Full Spectrum Line. We can do different segments later.
+        vImag[fftCount] = 0;
+        if(++fftCount < SAMPLES){return false;}
+        fftCount = 0;
+        // The rate the samples really had, in Hz.
+        double rate = (SAMPLES - 1) * 1e6 / elapsed;
+        // MajorPeak() divides by SAMPLES - 1 where the FFT has SAMPLES steps.
+        double peakRate = rate * (SAMPLES - 1) / SAMPLES;
+
+        FFT.DCRemoval(vReal, SAMPLES);
         FFT.Windowing(vReal, SAMPLES, FFT_WIN_TYP_HAMMING, FFT_FORWARD);
         FFT.Compute(vReal, vImag, SAMPLES, FFT_FORWARD);
         FFT.ComplexToMagnitude(vReal, vImag, SAMPLES);
-        double peak = FFT.MajorPeak(vReal, SAMPLES, rate);
+        double peak = FFT.MajorPeak(vReal, SAMPLES, peakRate);
 
         /*PRINT RESULTS*/
         Serial.println(peak); //Uncomment for Peak Frequency
@@ -101,6 +109,7 @@ class Channel {
           //Serial.print(", ");
           //Serial.println(vReal[i], 1);    //View only this line in serial plotter to visualize the bins
         }
+        return true;
       }
 };
 
@@ -111,6 +120,8 @@ Channel CH2(A2);
 Channel CH3(A6);
 Channel CH4(A1);
 Channel CH5(A0);
+Channel *const CHANNELS[6] = {&CH0, &CH1, &CH2, &CH3, &CH4, &CH5};
+int fftChannel = 0; // the one being sampled
 
 String inputString = "";         // a String to hold incoming data
 boolean stringComplete = false;  // whether the string is complete
@@ -158,8 +169,8 @@ void setup() {
   Serial.print(F("RESET,"));
   Serial.println(resetCause(resetFlags));
   reportEstop();
-  // The longest loop pass is 235 ms in simulation: an FFT of all six channels
-  // and the reply to a serial line.
+  // The longest loop pass is 57 ms in simulation: reading and printing six
+  // channels in the time domain.
   wdt_enable(WDTO_1S);
 }
 
@@ -179,12 +190,9 @@ void loop() {
       if(CH5.EN){CH5.sample(); CH5.disp();}
       break;
     case 3: //Freq Domain
-      if(CH0.EN){CH0.freq();}
-      if(CH1.EN){CH1.freq();}
-      if(CH2.EN){CH2.freq();}
-      if(CH3.EN){CH3.freq();}
-      if(CH4.EN){CH4.freq();}
-      if(CH5.EN){CH5.freq();}
+      if(!CHANNELS[fftChannel]->EN || CHANNELS[fftChannel]->freq()){
+        fftChannel = (fftChannel + 1) % 6;
+      }
       break;
     default://None
       break;
@@ -244,6 +252,11 @@ void serialEvent() {
         case 2:
           mode = arg1;
       }
+
+      // Replying takes longer than a sample, and the enables may have changed:
+      // start the FFT again at the first channel.
+      fftCount = 0;
+      fftChannel = 0;
 
       // One line per loop pass: loop() clears the line, and a flood of lines
       // must not hold off the e-stop or the watchdog.

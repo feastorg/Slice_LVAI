@@ -8,6 +8,7 @@ inline double hostFftRate = 0; // the rate MajorPeak was given
 class arduinoFFT
 {
 public:
+    void DCRemoval(double *, uint16_t) {}
     void Windowing(double *, uint16_t, uint8_t, uint8_t) {}
     void Compute(double *, double *, uint16_t, uint8_t) {}
     void ComplexToMagnitude(double *, double *, uint16_t) {}
