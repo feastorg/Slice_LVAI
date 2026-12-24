@@ -27,7 +27,11 @@ supply terminals 5V and GND. The bus socket on this board is J2.
 | J6 | 5V / GND | sensor supply: pin 2 5 V (through F1), pin 1 GND |
 | J7 | 5V / GND | sensor supply: pin 2 5 V (through F1), pin 1 GND |
 | J8 | 5V / GND | sensor supply: pin 2 5 V (through F1), pin 1 GND |
-| J1 | 5V I2C Connector (back) | JST SH, 4 pin, bottom edge: pin 1 GND, 2 +5V, 3 I2C_DAT, 4 I2C_CLK |
+| J1 | 5V BUS, NOT QWIIC (back) | JST SH, 4 pin, bottom edge: pin 1 GND, 2 +5V, 3 I2C_DAT, 4 I2C_CLK |
+
+J1 has the Qwiic plug and pin order, but it is not 3.3 V Qwiic: its supply
+pin is +5V, and SDA and SCL are the slot bus lines, untranslated. Do not plug
+in a 3.3 V Qwiic module.
 
 The inputs are referenced to the slice's GND, pin 1 of J6-J8.
 
