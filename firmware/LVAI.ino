@@ -5,9 +5,7 @@
 #include <bread_slice_core.h>
 #include <bsc_status_led.h>
 #define SAMPLES 64 //Must be a power of 2
-#define SAMPLING_FREQUENCY 9600 //Hz (1k?) //Was 10000
 arduinoFFT FFT = arduinoFFT(); // create FFT object
-unsigned int sampling_period_us; uint32_t microseconds;
 double vReal[SAMPLES]; //Real part of FFT array
 double vImag[SAMPLES]; //Imaginary part of FFT array
 double data;
@@ -78,20 +76,20 @@ class Channel {
       }
       void freq(){
         pollEstop();
+        // Samples back to back: analogRead() sets the pace, about 112 us each.
+        uint32_t start = micros();
         for(int i=0; i<SAMPLES; i++){
-          microseconds = micros();
-    
           vReal[i] = analogRead(pin); //Full Spectrum Line. We can do different segments later.
           vImag[i] = 0;
-    
-          // The elapsed time stays right when micros() wraps, every 71.6 minutes.
-          while((uint32_t)(micros() - microseconds) < sampling_period_us){}
         }
+        // The rate they really had, in Hz. The elapsed time stays right when
+        // micros() wraps, every 71.6 minutes.
+        double rate = SAMPLES * 1e6 / (uint32_t)(micros() - start);
         
         FFT.Windowing(vReal, SAMPLES, FFT_WIN_TYP_HAMMING, FFT_FORWARD);
         FFT.Compute(vReal, vImag, SAMPLES, FFT_FORWARD);
         FFT.ComplexToMagnitude(vReal, vImag, SAMPLES);
-        double peak = FFT.MajorPeak(vReal, SAMPLES, SAMPLING_FREQUENCY);
+        double peak = FFT.MajorPeak(vReal, SAMPLES, rate);
 
         /*PRINT RESULTS*/
         Serial.println(peak); //Uncomment for Peak Frequency
@@ -99,7 +97,7 @@ class Channel {
         for(int i=2; i<(SAMPLES/2); i++)
         {
           /*View these three lines in serial terminal to see which frequencies have which amplitudes*/
-          //Serial.print((i * 1.0 * SAMPLING_FREQUENCY) / SAMPLES, 1);
+          //Serial.print((i * rate) / SAMPLES, 1);
           //Serial.print(", ");
           //Serial.println(vReal[i], 1);    //View only this line in serial plotter to visualize the bins
         }
@@ -140,8 +138,6 @@ void setup() {
   Wire.begin(I2C_ADR);            // join i2c bus with address #8
   //Wire.onReceive(receiveEvent);   // register event
   //Wire.onRequest(requestEvent);   // register event
-
-  sampling_period_us = round(1000000*(1.0/SAMPLING_FREQUENCY));
 
   // Init all channels as not enabled
   
