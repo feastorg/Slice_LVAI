@@ -110,8 +110,12 @@ set the offset below it.
 
 The sketch samples one channel at 1 kHz for 64 ms, prints its peak frequency, and
 goes on to the next enabled channel, from CH0 up. One step of the FFT is 15.6 Hz.
-A reading takes about 90 ms per channel, so all six take about 0.53 s. A serial
-command starts it again at the first channel.
+A reading takes about 90 ms per channel, so all six take about 0.53 s.
+
+**Every serial line, valid or not, starts it again at the first enabled channel.** A
+controller that sends one more often than about every 90 ms never gets a reading, and
+one that sends every 0.5 s never gets the sixth. Send `2,3` once and only read
+after that.
 
 | Input frequency | What is printed, in simulation |
 | --- | --- |
