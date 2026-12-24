@@ -1,6 +1,7 @@
 #include <Wire.h>
 #include <SPI.h>
 #include <arduinoFFT.h> //import the fft library
+#include <avr/wdt.h>
 #include <bread_slice_core.h>
 #include <bsc_status_led.h>
 #define SAMPLES 64 //Must be a power of 2
@@ -117,6 +118,7 @@ String inputString = "";         // a String to hold incoming data
 boolean stringComplete = false;  // whether the string is complete
 
 void setup() {
+  wdt_disable();
   estop.begin();
   statusLed.begin();
   statusLed.set(bsc::StatusLed::Boot);
@@ -143,9 +145,13 @@ void setup() {
   while (!Serial) delay(1); // wait for Serial on Leonardo/Zero, etc
   bsc::bootWait(estop, 1000, nullptr);
   reportEstop();
+  // The longest loop pass is 235 ms in simulation: an FFT of all six channels
+  // and the reply to a serial line.
+  wdt_enable(WDTO_1S);
 }
 
 void loop() {
+  wdt_reset();
   pollEstop();
 
   switch(mode){

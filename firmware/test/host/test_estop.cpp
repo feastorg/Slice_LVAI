@@ -1,5 +1,6 @@
 // The e-stop on D2: read without a pull-up, and reported on the status LED
-// and on serial, between channels too.
+// and on serial, between channels too. Also the serial commands, the FFT's
+// sample wait and the watchdog.
 #include <Arduino.h>
 #include "check.h"
 #include "../../LVAI.ino"
@@ -33,13 +34,39 @@ static void tap(uint8_t pin)
     hostLevel[ESTOP] = pin == A3 ? LOW : HIGH;
 }
 
+static int disables, enables;
+static unsigned long enabledAt;
+static void onDisable()
+{
+    disables++;
+    CHECK(hostMode[ESTOP] == -1); // before anything else in setup()
+}
+static void onEnable()
+{
+    enables++;
+    enabledAt = hostMs;
+}
+
 int main()
 {
+    hostWdtOn = true;
+    hostOnWdtDisable = onDisable;
+    hostOnWdtEnable = onEnable;
     // Held at power-up: reported before loop() runs.
     boot(LOW);
     CHECK(hostMode[ESTOP] == INPUT);
     CHECK(ledRed());
     CHECK(printed("ESTOP,1\r\n"));
+
+    // The watchdog, still on after its own reset, goes off first and comes on
+    // after the boot second. Each pass resets it once.
+    CHECK(disables == 1 && enables == 1);
+    CHECK(enabledAt >= 1000);
+    CHECK(hostWdtOn && hostWdtTimeout == WDTO_1S);
+    CHECK(hostWdtResets == 0);
+    run(10);
+    CHECK(hostWdtResets == 10);
+    hostOnWdtDisable = nullptr;
 
     // A release needs 25 ms HIGH, and is reported once.
     Serial.out.clear();
