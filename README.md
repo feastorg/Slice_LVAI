@@ -63,7 +63,7 @@ through F1. A higher voltage there reaches the Nano and the op-amps before F1 tr
   of J1's mounting pad next to pin 4, so hold J1 while snapping that rail.
   The hand parts are A1, D1, J2-J8, RV1-RV12 (Bourns 3296W-1-103LF) and U2-U7
   (MCP6004-I/P, in DIP-14 sockets), all on the front.
-- Tested: no bench records yet. One channel is checked in simulation:
+- Tested: no bench records yet. The first power-up is in [Testing](docs/testing.md). One channel is checked in simulation:
   `python3 hardware/sim/check.py` from the repo root, with `kicad-cli`
   and `ngspice` on PATH and Microchip's MCP6001 model fetched as the
   script's header describes.
