@@ -10,13 +10,14 @@ repeat it before you go on. Values marked "calculated" are mine.
 
 - **You need** a Nano with the sketch of `firmware/`, which has not run on a board yet, and two 1 × 15
   sockets for it, soldered in its place; two bench supplies with a current limit and an output switch, one
-  for 12 V and a **second** that goes from 0 to 10 V; a meter; an oscilloscope; 22 Ω, 5 W; the **stop
-  lead**, a wire with 1 kΩ and a switch in it; a small screwdriver for the trimmers; and at the end a Loaf
-  with its e-stop wired.
+  for 12 V and a **second** that goes from 0 to 4.5 V, and to 10 V only if a sensor needs it in step 12; a
+  meter; an oscilloscope; 22 Ω, 5 W; the **stop lead**, a wire with 1 kΩ and a switch in it; a small
+  screwdriver for the trimmers; and at the end a Loaf with its e-stop wired.
 - **What can hurt:** nothing protects against reversed polarity on J2. The `5V` terminals of J6 to J8 are
   outputs, joined to the Nano's supply, and each sits beside a `GND`: **more than 5 V there destroys the
-  Nano and U2 to U7.** So the second supply stays at a limit of 20 mA. This board drives nothing, so nothing
-  starts when the stop is released.
+  Nano and U2 to U7.** The 20 mA limit does not prevent that: the board takes less, so the rail follows the
+  supply. **Up to step 11 the second supply never goes above 4.5 V. Set it with the meter before you clip it
+  on.** This board drives nothing, so nothing starts when the stop is released.
 - **"Switch off"** means: the second supply, then USB out, then the 12 V. Wait until +5V reads under 1 V.
 - **If something smokes or gets hot: the 12 V first, at the supply's output switch (in the Loaf, the Loaf's
   supply), then USB.**
@@ -39,7 +40,9 @@ repeat it before you go on. Values marked "calculated" are mine.
 
 3. **Set the trimmers,** at the empty sockets of U2 to U7 (U2 is CH0, U3 is CH1, and so on). Turn each GAIN
    fully counter-clockwise: pin 9 to pin 11 reads 10 to 12 kΩ. Turn each OFFSET fully clockwise: pin 3 to
-   pin 11 reads under 100 Ω. The trimmers have no hard stop: stop when the reading no longer moves.
+   pin 11 reads under 150 Ω. With the notch toward the bus socket, pin 1 is at the lower left, pin 7 at the
+   lower right, pin 8 above it and pin 14 at the upper left. The trimmers have no hard stop: stop when the
+   reading no longer moves.
    - It moves the wrong way or not at all: that trimmer is turned round or badly soldered.
 
 ## First power
@@ -89,17 +92,23 @@ is open.
      one place further each time.
    - Wrong here, but right in step 5: the plus is on another terminal, or a pin of the Nano has no contact.
 10. **E-stop.** The LED is red so far. Switch off, and take the second supply off. The stop lead, closed,
-    from J6 `5V` to J2 pin 6 ("ESTOP"), touching no other pin. Switch on: green, and `ESTOP,0`. Open it: red
-    and `ESTOP,1`, and the readings go on. Close it: green again.
+    from J6 `5V` to J2 pin 6 ("ESTOP"), touching no other pin. It is the sixth from the top. Pin 9 has 12 V,
+    and pin 3 is the bus clock. Switch on: green, and `ESTOP,0`. Open it: red and `ESTOP,1`, and the
+    readings go on. Close it: green again.
     - LED dark: check D1. Always red: J2 pin 6 should read about 5 V. Check R43, U8 and R47. Always green:
       U8, R44.
     - In both cases switch off, and take the stop lead and the 12 V supply's wires off.
-11. **In the Loaf.** Seat the Slice with the Loaf off, no other Slice in it, and its stop pressed. Loaf on,
-    then USB: red. Release the stop: green. +5V reads 4.9 to 5.1 V. Then USB out first, and the Loaf off.
+11. **In the Loaf.** The 12 V supply feeds the Loaf, limit 0.5 A, plug centre positive: measure it first.
+    Seat the Slice with the Loaf off, no other Slice in it, and its stop pressed. Loaf on, then USB: red.
+    Release the stop: green. +5V reads 4.9 to 5.1 V. Then USB out first, and the Loaf off.
 12. **Trim** each channel for its sensor, with [Setting offset and
     gain](../README.md#setting-offset-and-gain), in the Loaf and with all sensors connected. Before you
     connect one, everything off, find its plus and minus with its datasheet: plus to `5V`, minus to `GND`,
     output to its `CH`. Then switch on, and `5V` still reads 4 V or more, or the sensors take too much.
+    `1,1,1,1,1,1,1` and `2,2` print all six, 16 lines each, CH0 first.
+    - To apply Vlow and Vhigh from the second supply: everything off, minus to J8 `GND`, plus to the
+      channel, and tighten both before you switch on. Above 5 V, look twice that the plus is on `CH`, and
+      set it back to 0 V before you move it.
 
 **A board that passes this page is still not ready for** voltages below 0 V or above 10 V: the clamps are
 there for a mistake and are not tested here. Also not tested: a short on a `5V` terminal, the FFT, J1, INT,
